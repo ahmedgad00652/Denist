@@ -1,0 +1,51 @@
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+!.env.*.example
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.*.example
+.app-key.local
+**/local.properties
+**/*.keystore
+**/*.jks
+
+# Assistant and machine-local workspace state
+.agents/
+.bolt/
+.freebuff/
+.codex/
+.cursor/
+.vscode/
+
+# Dependencies, generated builds, caches, and test output
+**/node_modules/
+**/target/
+**/dist/
+**/dist-ssr/
+**/build/
+**/.gradle/
+**/.expo/
+**/Pods/
+**/coverage/
+**/test-results/
+**/playwright-report/
+**/.vite/
+**/vendor/
+
+# Local clinic database, credentials, and operational data
+**/pgdata*/
+**/storage/app/private/
+**/storage/app/backups/
+**/storage/logs/*.log
+*.log
+*.sqlite
+*.sqlite3
+*.db
+
+# OS-generated files
+Thumbs.db
+Desktop.ini
+.DS_Store

@@ -1,0 +1,30 @@
+.patient-journey,.stalled-panel{color:#173747;text-align:start}
+.journey-upcoming{display:flex;gap:12px;align-items:center;background:#e3f4ef;border:1px solid #a8d7cb;color:#12614f;border-radius:12px;padding:12px;margin-block:14px}
+.journey-upcoming p,.journey-upcoming strong{margin:2px 0;font-size:14px}
+.journey-filters{margin-block:14px}
+.journey-details{display:flex;gap:6px;flex-wrap:wrap;color:#526b78;font-size:14px}
+.journey-details span{background:#eef5f6;border-radius:8px;padding:5px 8px}
+.patient-journey .care-button{margin-block-start:9px}
+.journey-file-actions{display:flex;gap:8px;flex-wrap:wrap}
+.journey-preview{width:min(900px,94vw);max-height:90vh;border:1px solid #b9cfd2;border-radius:16px;padding:16px;background:white;color:#173747}
+.journey-preview::backdrop{background:#17374799}
+.journey-preview header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-block-end:12px}
+.journey-preview img{display:block;max-width:100%;max-height:72vh;object-fit:contain;margin:auto}
+.journey-preview iframe{width:100%;height:70vh;border:0}
+.stalled-panel{background:#fff;border:1px solid #d7e5e9;border-radius:18px;padding:clamp(16px,3vw,30px)}
+.stalled-panel>header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.stalled-panel h2{font-size:clamp(21px,2vw,27px);margin:5px 0;color:#173747}
+.stalled-panel header p{font-size:14px;color:#526b78;line-height:1.6;margin:0}
+.journey-kicker{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#08736c}
+.stalled-list{display:grid;gap:10px}
+.stalled-list article{border:1px solid #d7e5e9;background:#f7fafb;border-radius:13px;padding:14px;overflow-wrap:anywhere}
+.stalled-heading{display:grid;gap:4px}
+.stalled-heading strong{font-size:17px}
+.stalled-heading small,.stalled-contact-note{font-size:13px;color:#526b78}
+.stalled-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-block-start:12px}
+.stalled-actions :is(button,a){min-height:44px;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.stalled-record{border-block-start:1px solid #d7e5e9;padding-block-start:10px}
+.stalled-record label{display:flex;align-items:center;gap:7px;font-size:13px;color:#526b78}
+.stalled-record select{min-height:44px;border:1px solid #b9cfd2;border-radius:9px;background:white;padding:6px;color:#173747;font:inherit}
+.journey-empty{background:#f3f8f8;color:#526b78;padding:18px;border-radius:10px}
+@media(max-width:550px){.stalled-actions>*{flex:1 1 auto}.journey-filters button{min-height:44px}}

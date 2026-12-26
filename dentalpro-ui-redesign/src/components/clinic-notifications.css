@@ -1,0 +1,18 @@
+.clinic-notifications{position:relative;flex:none}
+.clinic-notifications .notification-button .notice-count{position:absolute;inset-block-start:-5px;inset-inline-end:-5px;inset-inline-start:auto;top:auto;right:auto;width:auto;height:auto;min-width:19px;min-height:19px;display:grid;place-items:center;padding:1px 4px;border:2px solid white;border-radius:20px;background:#c34e35;color:#fff;font-size:10px;font-weight:700;line-height:1}
+.clinic-notification-panel{position:absolute;z-index:100;inset-block-start:calc(100% + 12px);inset-inline-end:0;width:min(380px,calc(100vw - 32px));max-height:min(580px,75vh);display:flex;flex-direction:column;background:#fff;border:1px solid #cbdfe3;border-radius:16px;box-shadow:0 14px 42px #17374730;padding:14px;color:#173747;text-align:start}
+.clinic-notification-panel header,.notice-mark-all,.notice-item{display:flex;align-items:center;gap:10px}
+.clinic-notification-panel header{justify-content:space-between}
+.clinic-notification-panel header strong,.clinic-notification-panel header small,.notice-item strong,.notice-item small{display:block}
+.clinic-notification-panel header strong{font-size:18px}.clinic-notification-panel small{font-size:13px;color:#526b78;line-height:1.5}
+.notice-icon,.notice-mark-all,.notice-item{border:1px solid #d5e5e7;border-radius:10px;background:#fff;color:#173747;cursor:pointer;font:inherit;min-height:40px}
+.notice-icon{display:grid;place-items:center;width:40px}
+.notice-mark-all{justify-content:center;margin:12px 0 8px;color:#086c68;font-size:13px}
+.notice-mark-all:disabled{opacity:.5;cursor:default}
+.notice-list{overflow:auto;display:grid;gap:7px}
+.notice-item{width:100%;padding:10px;text-align:start;align-items:flex-start}
+.notice-item.unread{background:#eef8f6;border-color:#abd8d0}
+.notice-item-icon{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:9px;background:#dff3ef;color:#08736c}
+.notice-item strong{font-size:14px}.notice-empty{padding:18px;color:#526b78;font-size:14px}
+.clinic-notifications button:focus-visible{outline:3px solid #0b928a;outline-offset:2px}
+@media(max-width:650px){.clinic-notification-panel{position:fixed;inset-block-start:75px;inset-inline:16px;width:auto;max-height:70vh}}

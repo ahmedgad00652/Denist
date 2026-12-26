@@ -1,0 +1,51 @@
+.anesthesia-queue{margin-block:16px;background:#fff;border:1px solid #d9cce9;border-radius:16px;padding:16px;color:#30234e}
+.anesthesia-queue>header{display:flex;align-items:center;gap:10px}
+.anesthesia-icon{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:12px;background:#eee7fa;color:#604485}
+.anesthesia-queue h2{font-size:17px;margin:0;line-height:1.4}.anesthesia-queue header p{font-size:13px;color:#625973;margin:3px 0 0}
+.anesthesia-queue header>b{margin-inline-start:auto;display:grid;place-items:center;min-width:32px;height:30px;padding-inline:7px;border-radius:18px;background:#eee7fa;color:#503c73}
+.anesthesia-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:9px;margin-block-start:12px}
+.anesthesia-filters{display:grid;grid-template-columns:minmax(210px,1.4fr) repeat(2,minmax(150px,.8fr));gap:10px;margin-block:16px 8px}
+.anesthesia-filters>label{display:grid;align-content:start;gap:5px;min-width:0;color:#3d5260;font-size:12px;font-weight:700}
+.anesthesia-filters input,.anesthesia-filters select{box-sizing:border-box;width:100%;min-height:44px;border:1px solid #cbdadd;border-radius:10px;background:#fff;color:#203f46;padding:9px 11px;font:inherit;font-size:14px}
+.anesthesia-filters input::placeholder{color:#73878b}
+.anesthesia-filters :is(input,select):focus-visible,.anesthesia-patient-link:focus-visible{outline:3px solid #087c70;outline-offset:2px}
+.anesthesia-search>div{position:relative;min-width:0}
+.anesthesia-search svg{position:absolute;inset-inline-start:11px;top:50%;transform:translateY(-50%);color:#637c80;pointer-events:none}
+.anesthesia-search input{padding-inline-start:36px}
+.anesthesia-results-count{margin:8px 0;color:#526a70;font-size:12px}
+.anesthesia-table-wrap{width:100%;overflow:hidden;border:1px solid #d8e3e4;border-radius:12px;background:#fff}
+.anesthesia-table{width:100%;border-collapse:collapse;text-align:start}
+.anesthesia-table th{padding:11px 13px;background:#f2f7f6;color:#415b60;font-size:12px;font-weight:750;text-align:start;white-space:nowrap}
+.anesthesia-table td{padding:11px 13px;border-top:1px solid #e8eeee;color:#314b50;font-size:13px;vertical-align:middle}
+.anesthesia-table tbody tr:hover{background:#f9fbfb}
+.anesthesia-table tbody tr.selected{background:#eef7f4}
+.anesthesia-table td:first-child strong,.anesthesia-patient-link{color:#193e43;font-size:14px;font-weight:750}
+.anesthesia-patient-link{border:0;border-radius:6px;padding:3px 4px;background:transparent;text-align:start;cursor:pointer}
+.anesthesia-table td>small{display:block;margin-block-start:3px;color:#617579;font-size:11px}
+.anesthesia-stage-chip{display:inline-flex;align-items:center;min-height:28px;padding:4px 9px;border:1px solid #d4e4e1;border-radius:999px;background:#eef7f4;color:#205c54;font-size:12px;font-weight:700;white-space:nowrap}
+.anesthesia-table .anesthesia-time{font-size:13px;white-space:nowrap}
+.anesthesia-table .anesthesia-time svg{flex:none}
+.anesthesia-card{display:grid;justify-items:start;gap:5px;padding:12px;border:1px solid #d8caec;border-inline-start:4px solid #7653a3;border-radius:11px;background:#f7f3fc;color:#33244f;text-align:start;font:inherit;min-width:0}
+button.anesthesia-card{width:100%;cursor:pointer}.anesthesia-card.selected{background:#eee7fa;box-shadow:0 0 0 2px #7653a3}.anesthesia-card>strong{font-size:15px}.anesthesia-card>span{font-size:13px;color:#5f526f}
+.anesthesia-card .anesthesia-time{display:flex;align-items:center;gap:5px;color:#513b76;font-weight:700;direction:ltr}
+.anesthesia-card small{font-size:12px;color:#635878}.anesthesia-empty{margin:12px 0 0;color:#625973;font-size:13px}
+.anesthesia-recorder{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-block:10px;padding:10px 12px;border:1px solid #dfd6eb;border-radius:10px;background:#faf8fd}
+.anesthesia-recorder>div:first-child{flex:1;min-width:145px}
+.anesthesia-recorder strong{display:flex;align-items:center;gap:6px;color:#4e3c69;font-size:13px}
+.anesthesia-recorder p{margin:3px 0 0;color:#5c5368;font-size:13px}
+.anesthesia-entry{display:flex;align-items:end;gap:7px;flex:1 1 100%;flex-wrap:wrap}
+.anesthesia-entry label{display:grid;gap:4px;flex:1 1 180px;color:#4f465e;font-size:12px;font-weight:600}
+.anesthesia-entry input{min-height:40px;box-sizing:border-box;width:100%;padding:7px 10px;border:1px solid #cbbddd;border-radius:8px;background:#fff;color:#35284b;font:inherit}
+.anesthesia-entry input:focus-visible,.anesthesia-recorder button:focus-visible{outline:3px solid #7653a3;outline-offset:2px}
+@media(max-width:550px){.anesthesia-recorder{align-items:stretch}.anesthesia-recorder>button{width:100%;min-height:44px}.anesthesia-entry>*{flex:1 1 100%}}
+@media(max-width:700px){
+  .anesthesia-filters{grid-template-columns:minmax(0,1fr)}
+  .anesthesia-table-wrap{border:0;background:transparent;overflow:visible}
+  .anesthesia-table,.anesthesia-table tbody{display:grid;gap:9px}
+  .anesthesia-table thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .anesthesia-table tr{display:grid;grid-template-columns:1fr 1fr;gap:9px 12px;padding:12px;border:1px solid #d8e3e4;border-radius:11px;background:#fff}
+  .anesthesia-table td{display:grid;gap:3px;min-width:0;padding:0;border:0;font-size:13px;overflow-wrap:anywhere}
+  .anesthesia-table td::before{content:attr(data-label);color:#526a70;font-size:11px;font-weight:700}
+  .anesthesia-table td:first-child{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){.anesthesia-card{transition:none}}

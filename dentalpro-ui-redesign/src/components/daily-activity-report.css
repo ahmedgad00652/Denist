@@ -1,0 +1,16 @@
+.daily-report{background:#fff;border:1px solid #d2e3df;border-radius:18px;padding:clamp(14px,2vw,24px);color:#193d40;margin-block-end:16px;box-shadow:0 6px 20px #174b4010}
+.daily-report>header,.daily-report-tools,.daily-report-tabs,.daily-report-cash{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.daily-report-icon{display:grid;place-items:center;width:46px;height:46px;background:#dff3eb;color:#08776a;border-radius:12px}
+.daily-report h2{margin:0;font-size:22px}.daily-report header p{margin:4px 0;color:#526b6d;font-size:14px}
+.daily-report-tools{margin-block:16px}.daily-report-tools label{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600}
+.daily-report-tools input{border:1px solid #b8ceca;border-radius:8px;padding:8px;min-height:40px;color:#193d40;background:white}
+.daily-report-closed{color:#086b58;background:#e2f3eb;padding:6px 10px;border-radius:9px}
+.daily-report-metrics,.daily-report-methods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:10px;margin-block:12px}
+.daily-report-metrics article,.daily-report-methods article{background:#f1f8f5;border:1px solid #cfe1da;border-radius:12px;padding:13px;display:grid;gap:5px}
+.daily-report-metrics strong{font-size:21px;color:#075e50;font-variant-numeric:tabular-nums}.daily-report small{color:#50676b;font-size:13px;overflow-wrap:anywhere}
+.daily-report-methods article{background:#f7faf9;font-size:13px}.daily-report-methods span,.daily-report-cash span{display:flex;justify-content:space-between;gap:8px}
+.daily-report-cash{padding:12px;background:#eef4f7;border-radius:10px;justify-content:space-between;font-size:13px}
+.daily-report-tabs{margin-block:16px}.daily-report-tabs button{border:1px solid #c5d9d5;background:#fff;border-radius:9px;padding:9px 12px;color:#24514e;min-height:42px;cursor:pointer}
+.daily-report-tabs button[aria-pressed=true]{background:#dff3eb;border-color:#168477;color:#075e50}
+.daily-report-rows{display:grid;gap:7px}.daily-report-rows article{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1px solid #d5e3e0;border-radius:10px;padding:11px;font-size:13px}
+.daily-report-rows article>div{flex:1 1 180px}.daily-report-rows article small{display:block;margin-block-start:3px}.daily-report :focus-visible{outline:3px solid #168477;outline-offset:2px}

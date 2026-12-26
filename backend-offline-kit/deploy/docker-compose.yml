@@ -1,0 +1,90 @@
+# DentalPro clinic server stack.
+# The Laravel Rust API runs as a Windows service/background process on the
+# Mini PC (see scripts\Start-Clinic.ps1) and reaches these containers on
+# 127.0.0.1. Only Caddy (80/443) and Sockudo WebSocket (6001, published to
+# 127.0.0.1 for the API publisher) are exposed on the LAN through Caddy.
+services:
+  db:
+    image: dentalpro/postgres:17-offline
+    container_name: dentalpro-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: dentalpro
+      POSTGRES_USER: dentalpro
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in deploy\.env}
+      TZ: Africa/Cairo
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - dentalpro_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dentalpro -d dentalpro"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  redis:
+    image: dentalpro/redis:7-offline
+    container_name: dentalpro-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--save", "60", "1000"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - dentalpro_redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+
+  sockudo:
+    image: dentalpro/sockudo:offline
+    container_name: dentalpro-sockudo
+    restart: unless-stopped
+    command: ["--config", "/app/config/clinic.toml"]
+    init: true
+    stop_grace_period: 45s
+    logging:
+      driver: local
+      options:
+        max-size: "20m"
+        max-file: "5"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 6001
+      # Sockudo defines one app from these three variables. They replace the
+      # inline app list in sockudo.toml.
+      SOCKUDO_DEFAULT_APP_ID: ${SOCKUDO_APP_ID:?Set SOCKUDO_APP_ID in deploy\.env}
+      SOCKUDO_DEFAULT_APP_KEY: ${SOCKUDO_APP_KEY:?Set SOCKUDO_APP_KEY in deploy\.env}
+      SOCKUDO_DEFAULT_APP_SECRET: ${SOCKUDO_APP_SECRET:?Set SOCKUDO_APP_SECRET in deploy\.env}
+    volumes:
+      - ./sockudo.toml:/app/config/clinic.toml:ro
+    ports:
+      - "127.0.0.1:6001:6001"
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  caddy:
+    image: dentalpro/caddy:offline
+    container_name: dentalpro-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ../frontend/dist:/srv:ro
+      - dentalpro_caddy_data:/data
+      - dentalpro_caddy_config:/config
+    depends_on:
+      - sockudo
+
+volumes:
+  dentalpro_pgdata:
+  dentalpro_redis:
+  dentalpro_caddy_data:
+  dentalpro_caddy_config:

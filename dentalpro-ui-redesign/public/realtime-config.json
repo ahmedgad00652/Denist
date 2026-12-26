@@ -1,0 +1,7 @@
+{
+  "appKey": "SET_DURING_OFFLINE_INSTALL",
+  "host": "dentalpro.local",
+  "port": 443,
+  "scheme": "https",
+  "protocolVersion": 2
+}

@@ -1,0 +1,80 @@
+.clinic-analytics {
+  --an-ink: #183345; --an-muted: #536b79; --an-line: #dbe6eb; --an-teal: #087e78;
+  color: var(--an-ink); display: grid; gap: 18px; min-width: 0; margin-block-end: 24px;
+}
+.analytics-planning { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; margin-block-end: 20px; }
+.dashboard-reference-layout .dashboard-lower-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.analytics-reception-intro { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 16px 20px; background: #fff; border: 1px solid #dbe6eb; border-radius: 14px; }
+.analytics-reception-intro h2 { margin: 0; color: #183345; font-size: 22px; }
+.analytics-reception-intro p { margin: 3px 0 0; color: #536b79; font-size: 13px; }
+.analytics-header, .analytics-heading, .analytics-chart-header, .analytics-metric-label,
+.analytics-method > div:first-child, .analytics-inspect, .analytics-finance-note { display: flex; align-items: center; }
+.analytics-header, .analytics-chart-header, .analytics-metric-label, .analytics-method > div:first-child { justify-content: space-between; gap: 12px; }
+.analytics-header { flex-wrap: wrap; }
+.analytics-heading { gap: 10px; }
+.analytics-heading svg { color: var(--an-teal); }
+.clinic-analytics h2, .clinic-analytics h3, .clinic-analytics p { margin: 0; }
+.clinic-analytics h2 { font-size: clamp(23px, 2.5vw, 32px); line-height: 1.25; letter-spacing: -.035em; }
+.clinic-analytics h3 { font-size: 19px; line-height: 1.35; font-weight: 700; }
+.clinic-analytics p, .analytics-metric small, .analytics-method small, .analytics-inspect, .analytics-legend, .analytics-finance-note { color: var(--an-muted); font-size: 13px; line-height: 1.55; }
+.analytics-period, .analytics-series { display: flex; align-items: center; gap: 3px; padding: 4px; background: #edf3f6; border: 1px solid var(--an-line); border-radius: 10px; }
+.clinic-analytics button { cursor: pointer; font: inherit; color: var(--an-muted); }
+.analytics-period button, .analytics-series button { min-height: 38px; border: 0; border-radius: 7px; background: transparent; padding: 6px 13px; font-size: 13px; font-weight: 600; }
+.analytics-period button[aria-pressed=true], .analytics-series button[aria-pressed=true] { background: white; color: #075d59; box-shadow: 0 1px 3px #17364724; }
+.clinic-analytics :focus-visible { outline: 3px solid #2875c5; outline-offset: 3px; }
+.analytics-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.analytics-metric, .analytics-trend, .analytics-breakdown, .analytics-status { background: #fff; border: 1px solid var(--an-line); border-radius: 16px; }
+.analytics-metric { position: relative; padding: 17px 18px; overflow: hidden; border-block-start: 3px solid var(--tone); }
+.analytics-metric.teal { --tone: #087e78; --wash: #e1f4ef; }
+.analytics-metric.blue { --tone: #2766a4; --wash: #e6effa; }
+.analytics-metric.violet { --tone: #6855a8; --wash: #efebfa; }
+.analytics-metric.amber { --tone: #9a651e; --wash: #fbefd9; }
+.analytics-metric-label { color: var(--an-muted); font-weight: 600; font-size: 14px; }
+.analytics-metric-label svg { box-sizing: content-box; padding: 8px; border-radius: 10px; color: var(--tone); background: var(--wash); flex: none; }
+.analytics-metric > strong { display: block; margin-block: 9px 3px; font-size: clamp(21px, 2.1vw, 30px); font-variant-numeric: tabular-nums; letter-spacing: -.035em; }
+.analytics-change { display: inline-flex; align-items: center; gap: 2px; color: #225f58; font-weight: 700; }
+.analytics-charts { display: grid; grid-template-columns: minmax(0, 2.25fr) minmax(225px, .8fr); gap: 14px; align-items: stretch; }
+.analytics-trend, .analytics-breakdown, .analytics-status { padding: clamp(16px, 2vw, 24px); min-width: 0; }
+.analytics-chart-header { align-items: flex-start; flex-wrap: wrap; }
+.analytics-table-toggle { display: flex; gap: 7px; align-items: center; border: 1px solid var(--an-line); background: white; border-radius: 9px; min-height: 40px; padding: 7px 11px; font-size: 13px !important; }
+.analytics-series { width: fit-content; margin-block: 15px; }
+.analytics-plot { height: clamp(160px, 22vw, 245px); display: grid; grid-template-columns: 45px minmax(0, 1fr); gap: 9px; }
+.analytics-y-labels { display: flex; flex-direction: column; justify-content: space-between; padding-block: 3px; color: var(--an-muted); text-align: end; font-size: 11px; font-variant-numeric: tabular-nums; }
+.analytics-plot svg { width: 100%; height: 100%; overflow: visible; }
+.analytics-gridline { stroke: #dce7ec; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.analytics-area { fill: #dcefe9; opacity: .8; }
+.analytics-line, .analytics-expense-line, .analytics-cursor { fill: none; vector-effect: non-scaling-stroke; }
+.analytics-line { stroke: #087e78; stroke-width: 2.5; }
+.analytics-expense-line { stroke: #a25b2c; stroke-width: 2; stroke-dasharray: 6 4; }
+.analytics-cursor { stroke: #6c8290; stroke-width: 1; stroke-dasharray: 3 3; }
+.analytics-dot { fill: #087e78; stroke: white; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.analytics-x-labels { display: flex; justify-content: space-between; margin-inline-start: 54px; color: var(--an-muted); font-size: 11px; }
+.analytics-inspect { flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-block: 12px; border-block-end: 1px solid var(--an-line); }
+.analytics-inspect label { display: flex; align-items: center; gap: 8px; }
+.analytics-inspect input { accent-color: var(--an-teal); width: 90px; }
+.analytics-inspect b, .analytics-finance-note b { color: var(--an-ink); }
+.clinic-analytics .analytics-peak { padding-block-start: 8px; color: var(--an-muted); }
+.analytics-legend, .analytics-finance-note { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-block-start: 12px; }
+.analytics-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.analytics-legend i { width: 20px; border-block-start: 3px solid #087e78; }
+.analytics-legend .expenses-key { border-color: #a25b2c; border-style: dashed; }
+.analytics-breakdown > p, .analytics-status p { margin-block-start: 3px; }
+.analytics-methods { display: grid; gap: 12px; margin-block-start: 17px; }
+.analytics-method > div:first-child { font-size: 13px; font-weight: 600; }
+.analytics-track { height: 7px; background: #e8eff2; border-radius: 8px; overflow: hidden; margin-block: 5px 2px; }
+.analytics-track i { display: block; height: 100%; border-radius: inherit; }
+.analytics-empty { color: var(--an-muted); padding-block: 20px; font-size: 14px; }
+.clinic-analytics .analytics-compatibility { padding: 10px 14px; background: #fff5df; border: 1px solid #ead6a9; border-radius: 9px; color: #754b16; }
+.analytics-status { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.analytics-status-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); flex: 1; gap: 10px; }
+.analytics-status-list > div { border-inline-start: 2px solid #c7ded8; padding-inline-start: 12px; }
+.analytics-status-list span, .analytics-status-list strong { display: block; }
+.analytics-status-list span { font-size: 12px; color: var(--an-muted); }
+.analytics-status-list strong { font-size: 21px; font-variant-numeric: tabular-nums; }
+.analytics-table-wrap { max-height: 260px; overflow: auto; }
+.analytics-table-wrap table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.analytics-table-wrap th, .analytics-table-wrap td { text-align: start; padding: 8px; border-block-end: 1px solid var(--an-line); }
+@media (max-width: 1050px) { .analytics-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .analytics-charts, .analytics-planning, .dashboard-reference-layout .dashboard-lower-grid { grid-template-columns: 1fr; } .analytics-status { align-items: stretch; } .analytics-status-list { flex-basis: 100%; } }
+@media (max-width: 420px) { .analytics-metric { padding: 12px; } .analytics-metric-label svg { padding: 4px; } .analytics-period button { padding-inline: 9px; } }
+@media (prefers-reduced-motion: reduce) { .clinic-analytics * { scroll-behavior: auto !important; animation: none !important; transition: none !important; } }

@@ -1,0 +1,19 @@
+# Sockudo self-hosted realtime server for one clinic LAN.
+# The single application (id, key, secret) is supplied by the container
+# environment: SOCKUDO_DEFAULT_APP_ID, SOCKUDO_DEFAULT_APP_KEY,
+# SOCKUDO_DEFAULT_APP_SECRET (written to deploy\.env by Install-Offline.ps1).
+port = 6001
+host = "0.0.0.0"
+debug = false
+
+[app_manager]
+driver = "memory"
+
+[adapter]
+driver = "local"
+
+[cache]
+driver = "memory"
+
+[queue]
+driver = "memory"

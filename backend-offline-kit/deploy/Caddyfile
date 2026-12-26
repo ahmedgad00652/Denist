@@ -1,0 +1,23 @@
+# DentalPro local HTTPS for the clinic LAN. `tls internal` uses Caddy's local
+# CA. Export and install certificates\DentalPro-Local-Root.crt on each client PC.
+http://dentalpro.local {
+    redir https://dentalpro.local{uri} permanent
+}
+
+https://dentalpro.local {
+    tls internal
+
+    # Sockudo: WebSocket endpoint (/app/{key}) and Pusher-compatible HTTP API
+    # (/apps/{appId}/events). Only the LAN can reach this port.
+    @sockudo path /app/* /apps/*
+    reverse_proxy @sockudo sockudo:6001
+
+    # Laravel Rust API, channel authorization, broadcast auth, and /up health.
+    @api path /api/* /broadcasting/* /up
+    reverse_proxy @api host.docker.internal:8000
+
+    # Static SPA build (frontend\dist), including realtime-config.json.
+    root * /srv
+    try_files {path} /index.html
+    file_server
+}

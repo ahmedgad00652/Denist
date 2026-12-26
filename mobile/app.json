@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "DentalPro",
+    "slug": "dentalpro-mobile",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "dentalpro",
+    "userInterfaceStyle": "light",
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-sqlite",
+      "./plugins/withClinicNetwork"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "local.dentalpro.mobile"
+    },
+    "android": {
+      "package": "local.dentalpro.mobile",
+      "versionCode": 1,
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.VIBRATE"
+      ]
+    },
+    "extra": {
+      "apiBaseUrl": "http://172.168.0.165:8080"
+    }
+  }
+}

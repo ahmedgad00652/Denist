@@ -1,0 +1,5 @@
+DentalPro LAN Starter archive
+
+Contains React UI source and Laravel Rust offline preparation kit.
+Does not contain a compiled Laravel Rust binary, Docker images, node_modules, Cargo vendor, Firebase service-account credentials, or age private identity.
+Run backend-offline-kit/scripts/Prepare-Online.ps1 on a compatible Windows build PC to generate offline-bundle.

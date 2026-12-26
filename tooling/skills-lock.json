@@ -1,0 +1,323 @@
+{
+  "generatedAt": "2026-12-20T11:18:26.155Z",
+  "schemaVersion": 1,
+  "note": "Vendored copies of selected GitHub Agent Skills. No hooks or install scripts are enabled. Skill content is treated as untrusted reference material and never overrides project security or architecture rules.",
+  "repositories": [
+    {
+      "id": "ecc",
+      "url": "https://github.com/affaan-m/ECC",
+      "ref": "main",
+      "commit": "831f8b447c4e58be4561bc9f26e576a9ddd23bd8",
+      "license": "MIT",
+      "verifiedOwner": true,
+      "skills": [
+        "backend-patterns",
+        "coding-standards",
+        "tdd-workflow",
+        "security-review",
+        "verification-loop",
+        "e2e-testing",
+        "frontend-patterns"
+      ],
+      "auditStatus": "reviewed-no-hooks-executed",
+      "notes": "Only Markdown skill folders were copied. ECC hooks, installers and plugin runtime were NOT installed or executed. Codex CLI is not installed on this machine, so the native plugin flow (codex plugin marketplace add affaan-m/ECC / codex plugin add ecc@ecc) was not run here."
+    },
+    {
+      "id": "ui-ux-pro-max",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "ref": "main",
+      "commit": "8509e35047841af7ea840330e6b583047bdbb724",
+      "license": "MIT",
+      "verifiedOwner": true,
+      "skills": [
+        "ui-ux-pro-max"
+      ],
+      "auditStatus": "reviewed-scripts-not-executed",
+      "notes": "The local search scripts use only the Python standard library and read bundled CSV data. Python is not installed on this machine, so the search CLI was not executed. The separate design-system skill was excluded because one of its scripts references remote Pexels images."
+    },
+    {
+      "id": "anthropic-skills",
+      "url": "https://github.com/anthropics/skills",
+      "ref": "main",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "license": "Apache-2.0 (frontend-design/LICENSE.txt)",
+      "verifiedOwner": true,
+      "skills": [
+        "frontend-design"
+      ],
+      "auditStatus": "reviewed-no-scripts",
+      "notes": "Only the frontend-design skill folder was copied."
+    },
+    {
+      "id": "vercel-agent-skills",
+      "url": "https://github.com/vercel-labs/agent-skills",
+      "ref": "main",
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "license": "MIT (per skill front matter; repository has no top-level LICENSE file)",
+      "verifiedOwner": true,
+      "skills": [
+        "react-best-practices",
+        "web-design-guidelines",
+        "react-native-guidelines (upstream folder react-native-skills)"
+      ],
+      "auditStatus": "reviewed-no-scripts-executed",
+      "notes": "web-design-guidelines/SKILL.md mentions a curl command for refreshing its reference file; this was not run and the vendored reference file is used as-is."
+    },
+    {
+      "id": "expo-skills",
+      "url": "https://github.com/expo/skills",
+      "ref": "main",
+      "commit": "759923e0f388dbdab41d014a47fbf87a74bf6621",
+      "license": "MIT",
+      "verifiedOwner": true,
+      "skills": [
+        "expo-overview",
+        "expo-project-structure",
+        "expo-router",
+        "expo-animation",
+        "expo-design-system",
+        "expo-data-fetching",
+        "expo-web-to-native",
+        "expo-upgrade"
+      ],
+      "auditStatus": "reviewed-no-scripts-executed",
+      "notes": "Skills copied from plugins/expo/skills. The Expo Codex plugin manifest and MCP definitions were not installed."
+    },
+    {
+      "id": "beautiful-rust",
+      "url": "https://github.com/morganlinton/BeautifulRust",
+      "ref": "main",
+      "commit": "355776404b0a115df476401f86e3cbe2bc9cd15d",
+      "license": "MIT",
+      "verifiedOwner": true,
+      "skills": [
+        "rust-best-practices",
+        "rust-review"
+      ],
+      "auditStatus": "reviewed-eval-shell-scripts-removed",
+      "notes": "rust-port was not vendored because no porting task exists. Eval helper shell scripts were deleted from the vendored copies."
+    },
+    {
+      "id": "postgres-skills",
+      "url": "https://github.com/neondatabase/postgres-skills",
+      "ref": "main",
+      "commit": "63c9c429b5363ab9328bf881b37012fa6ca833b1",
+      "license": "Apache-2.0",
+      "verifiedOwner": true,
+      "skills": [
+        "postgres-best-practices"
+      ],
+      "auditStatus": "reviewed-no-scripts",
+      "notes": "Vendor-agnostic PostgreSQL guidance only. No Neon or Supabase service is added."
+    }
+  ],
+  "skills": [
+    {
+      "folder": "backend-patterns",
+      "name": "backend-patterns",
+      "path": ".agents/skills/backend-patterns",
+      "files": 1,
+      "bytes": 13349,
+      "treeSha256": "43cbb5bdc985a6f93ac3501a16e42d1027eb18de28dabe46d16eea0c26049775",
+      "skillMdSha256": "9b983d0297a983110fdfda8dce55d19b750ca3e53ef155d75a3eff740d3874b8"
+    },
+    {
+      "folder": "coding-standards",
+      "name": "coding-standards",
+      "path": ".agents/skills/coding-standards",
+      "files": 1,
+      "bytes": 12866,
+      "treeSha256": "764967267fc0fe293877e7d08c52fe6451d039372e2d7a10d69d289d8698f177",
+      "skillMdSha256": "e80544c3d1eac5b14f22022146bd91a6b0ecc30e099cf5181894853aeb81dee1"
+    },
+    {
+      "folder": "e2e-testing",
+      "name": "e2e-testing",
+      "path": ".agents/skills/e2e-testing",
+      "files": 1,
+      "bytes": 9714,
+      "treeSha256": "5b00d73546ba1080350efbae8e433ff935b6a69765f42a02f1c4febaff9a1e32",
+      "skillMdSha256": "17ad3a105a38c18ecfb44b576764ee893a44aa0dd9cd74c99d8afe5e46754733"
+    },
+    {
+      "folder": "expo-animation",
+      "name": "expo-animation",
+      "path": ".agents/skills/expo-animation",
+      "files": 4,
+      "bytes": 37944,
+      "treeSha256": "ca0e5244d7af583be5cbac70de18d9c6e80600f770e1b1e8d33965eccd7d1a4f",
+      "skillMdSha256": "5df96dd82f059947f1db79699d6a9eac153a81ef72fb691b0d74c13df9512f66"
+    },
+    {
+      "folder": "expo-data-fetching",
+      "name": "expo-data-fetching",
+      "path": ".agents/skills/expo-data-fetching",
+      "files": 4,
+      "bytes": 26340,
+      "treeSha256": "f034a34a95438bb8df84d40862daae20a9091158871d0541f77db914652f8bfd",
+      "skillMdSha256": "c89ab026eaf54fa7d6ffff05e52e6d28c78079492996ee032709e77c588e4d15"
+    },
+    {
+      "folder": "expo-design-system",
+      "name": "expo-design-system",
+      "path": ".agents/skills/expo-design-system",
+      "files": 4,
+      "bytes": 37171,
+      "treeSha256": "f49dbd0de16af6d3045f3cdfe8e35fa837ae551c0396cddb39b8927c968c45f3",
+      "skillMdSha256": "35978152a235c62e0a5baae36c6b47d65911bb98c2c05df601420e8609beaabc"
+    },
+    {
+      "folder": "expo-overview",
+      "name": "expo-overview",
+      "path": ".agents/skills/expo-overview",
+      "files": 3,
+      "bytes": 13291,
+      "treeSha256": "d791debd5748efa12b00e8c4e915cbf590296449b71010cc2e65fe87143c49d5",
+      "skillMdSha256": "8a853b21407f0c4e30dc076534cc939707daec207399ec48a258f1ee146a656f"
+    },
+    {
+      "folder": "expo-project-structure",
+      "name": "expo-project-structure",
+      "path": ".agents/skills/expo-project-structure",
+      "files": 2,
+      "bytes": 7382,
+      "treeSha256": "31ebe97b6207c2c937dc7a12e0aa0e444429e0be8233179aa185995806d0031d",
+      "skillMdSha256": "f4372735837aa527a93884e4397d6458e5531328f9ee0193eec141122f66e558"
+    },
+    {
+      "folder": "expo-router",
+      "name": "expo-router",
+      "path": ".agents/skills/expo-router",
+      "files": 8,
+      "bytes": 52305,
+      "treeSha256": "2361e52e6a10006d2712eb0ec20d2d3d2051e9f79e9dcc0baee00b238d83e68f",
+      "skillMdSha256": "d3965bc2d962aff99539a5a69dd82936cc22b7c288f22eeb18c7e57a6d9212e2"
+    },
+    {
+      "folder": "expo-upgrade",
+      "name": "expo-upgrade",
+      "path": ".agents/skills/expo-upgrade",
+      "files": 12,
+      "bytes": 48512,
+      "treeSha256": "0585653506a09185321bb3ffdbfa3bf6e212158dec215117722e7aaf4b57018d",
+      "skillMdSha256": "889fa6914c6549072c35dfb020d93b0b6eb94f88166754d785a0666c600d721e"
+    },
+    {
+      "folder": "expo-web-to-native",
+      "name": "expo-web-to-native",
+      "path": ".agents/skills/expo-web-to-native",
+      "files": 6,
+      "bytes": 34048,
+      "treeSha256": "141b427852ad1adbec33d257107275b24555613155849dfbc8f965f0ef507b0b",
+      "skillMdSha256": "55f4bb6d57862f1c0b717311bf0b5c0e8617c3a28d9809444d48cf79f702c7d4"
+    },
+    {
+      "folder": "frontend-design",
+      "name": "frontend-design",
+      "path": ".agents/skills/frontend-design",
+      "files": 2,
+      "bytes": 19812,
+      "treeSha256": "654429f41fb52ce918fee9b8de7cbc7ff49a5ba0d90ccb7e45aab5043c89922f",
+      "skillMdSha256": "b8009ae690dfa69edc7f08bb8715f32db8817112cfa4388741dbaf876c237df8"
+    },
+    {
+      "folder": "frontend-patterns",
+      "name": "frontend-patterns",
+      "path": ".agents/skills/frontend-patterns",
+      "files": 1,
+      "bytes": 15432,
+      "treeSha256": "e165011e4b08d804f0409931a0b36a65bd5372f3f008972d79a35636a62bfe90",
+      "skillMdSha256": "a5b971eb9e74cd763c7e3308bfd888e0d9cf69f8b88477659889d77182479740"
+    },
+    {
+      "folder": "postgres-best-practices",
+      "name": "postgres-best-practices",
+      "path": ".agents/skills/postgres-best-practices",
+      "files": 14,
+      "bytes": 165406,
+      "treeSha256": "1b1b593002c3692a88998f864637402aa3223776220915988ed5276a3b06b685",
+      "skillMdSha256": "65eb2fb3992ec344a8c61317e8a67dbc6a89c742995624e6901b6b9c03f2be2b"
+    },
+    {
+      "folder": "react-best-practices",
+      "name": "vercel-react-best-practices",
+      "path": ".agents/skills/react-best-practices",
+      "files": 76,
+      "bytes": 238497,
+      "treeSha256": "baa3e740121c539aa10177a3993a85983c45e48fa05538c0955dc3931a1cb8cb",
+      "skillMdSha256": "5cea6b5b969d5127d6fe8174a34fc243188d00fe239b44005812fabde4605ff8"
+    },
+    {
+      "folder": "react-native-guidelines",
+      "name": "vercel-react-native-skills",
+      "path": ".agents/skills/react-native-guidelines",
+      "files": 42,
+      "bytes": 165129,
+      "treeSha256": "01e3de8844165796e74af75ddb8665d9c64e84dcac2c546c1c0654036a064e2e",
+      "skillMdSha256": "4a4c750728d2f8fbdf2fab81f7062e00dc499911575aacc6799d429ab031a4ab"
+    },
+    {
+      "folder": "rust-best-practices",
+      "name": "rust-best-practices",
+      "path": ".agents/skills/rust-best-practices",
+      "files": 60,
+      "bytes": 160359,
+      "treeSha256": "1cf40c098fb2581f86e0096663fa51e962159b44d253e55c9f9f06885f528249",
+      "skillMdSha256": "b6d385816e36e6c31649aa5bed125acf4339a475d054f6dc6e546e00ae8c63c3"
+    },
+    {
+      "folder": "rust-review",
+      "name": "rust-review",
+      "path": ".agents/skills/rust-review",
+      "files": 33,
+      "bytes": 63174,
+      "treeSha256": "92a4f628d1c86f9a93291bd7553f0e248399ded50a9fd01a86251aed472c5708",
+      "skillMdSha256": "1470cfd557c016de0bc6ea1a547e72191656feafe8e71d20c62723a48e119251"
+    },
+    {
+      "folder": "security-review",
+      "name": "security-review",
+      "path": ".agents/skills/security-review",
+      "files": 2,
+      "bytes": 34838,
+      "treeSha256": "c46112980f85580f2844273fd776218a72d828f386f8d0890f65dd6a1d54405a",
+      "skillMdSha256": "b9e8fec532aee270df810f980eb9b9f5a929bd5c0150c2b907e363e316252903"
+    },
+    {
+      "folder": "tdd-workflow",
+      "name": "tdd-workflow",
+      "path": ".agents/skills/tdd-workflow",
+      "files": 1,
+      "bytes": 23492,
+      "treeSha256": "1cd32d6239d417d26bdfb153666dd5f5002c18f5b6de059ed1415e24b99f0dbb",
+      "skillMdSha256": "3fce3cbbb8d4568532a7cc9d62178674558b142ca0a6346e99deab334490f4da"
+    },
+    {
+      "folder": "ui-ux-pro-max",
+      "name": "ui-ux-pro-max",
+      "path": ".agents/skills/ui-ux-pro-max",
+      "files": 91,
+      "bytes": 3939547,
+      "treeSha256": "d3a560d8270cda4f8deb66c8871bfa26bf96bf4149935da8524bfb27139cbbd6",
+      "skillMdSha256": "409044746849293d67f8d32d8bc1ff2092a1b906c5a683d176ca78db042e4da5"
+    },
+    {
+      "folder": "verification-loop",
+      "name": "verification-loop",
+      "path": ".agents/skills/verification-loop",
+      "files": 1,
+      "bytes": 16501,
+      "treeSha256": "20c64568d7e9deb60121b776be3eb4fdd3eeb229223940e5e89bd52f0cdffdcd",
+      "skillMdSha256": "cf417253fe0768476c8a8b6c984ca833932cbe67ed120a0e96890e89bd98d1eb"
+    },
+    {
+      "folder": "web-design-guidelines",
+      "name": "web-design-guidelines",
+      "path": ".agents/skills/web-design-guidelines",
+      "files": 2,
+      "bytes": 10374,
+      "treeSha256": "2f21b45dd9b155c32d19daef71ef6621646710f58e93f43a5407c95f3012f19c",
+      "skillMdSha256": "5a9d26e34ba5a05461f38676bdd5a2d452ce11fe2de1854607c6518f2b92ce4a"
+    }
+  ]
+}

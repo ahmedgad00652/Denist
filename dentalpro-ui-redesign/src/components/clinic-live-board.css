@@ -1,0 +1,47 @@
+.clinic-live-board,.clinic-task-center{background:#fff;border:1px solid var(--rw-line,#d5e5e7);border-radius:18px;padding:clamp(16px,2vw,26px);min-width:0;color:#173b42}
+.clinic-live-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-block-end:18px}
+.clinic-live-header h2{font-size:clamp(20px,2vw,25px);line-height:1.35;margin:5px 0;color:#173b42}
+.clinic-live-header p{font-size:14px;line-height:1.6;color:#526b72;margin:0}
+.clinic-live-kicker{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:#08736c}
+.clinic-live-kicker i{width:9px;height:9px;border-radius:50%;background:#16845c;box-shadow:0 0 0 3px #dff3e9}
+.clinic-live-stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:start}
+.clinic-live-stage{background:#f5f9f9;border:1px solid #d5e5e7;border-radius:14px;padding:10px;min-width:0;--stage:#426476;--stage-bg:#e4edf2}
+.clinic-live-stage.stage-waiting{--stage:#805412;--stage-bg:#fff0ce}
+.clinic-live-stage.stage-care{--stage:#086c68;--stage-bg:#dff3ef}
+.clinic-live-stage.stage-finished{--stage:#316447;--stage-bg:#e2f0e5}
+.clinic-live-stage>header{display:flex;align-items:center;gap:7px;min-height:36px;color:var(--stage);font-size:14px}
+.clinic-stage-icon{display:grid;place-items:center;background:var(--stage-bg);border-radius:9px;width:32px;height:32px;flex:none}
+.clinic-stage-count,.clinic-task-total{font-variant-numeric:tabular-nums;font-weight:700;border-radius:18px;padding:4px 9px;background:var(--stage-bg,#e2f3ef);color:var(--stage,#086c68);font-size:12px;margin-inline-start:auto;white-space:nowrap}
+.clinic-stage-patients,.clinic-task-list{display:grid;gap:8px;margin-block-start:10px}
+.clinic-stage-patient,.clinic-task{background:white;border:1px solid #d5e5e7;border-radius:11px;padding:11px;min-width:0;overflow-wrap:anywhere}
+.clinic-stage-meta,.clinic-stage-actions,.clinic-task-filters,.clinic-task-row,.clinic-task-payment{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.clinic-stage-meta{justify-content:space-between;color:#526b72;font-size:12px;margin-block-end:6px}
+.clinic-stage-meta span,.clinic-stage-actions button{display:inline-flex;align-items:center;gap:4px}
+.clinic-stage-patient>strong,.clinic-stage-patient>small{display:block}
+.clinic-stage-patient>strong,.clinic-task-row strong{font-size:15px;color:#173b42}
+.clinic-stage-patient>small,.clinic-task-row p{font-size:13px;line-height:1.5;color:#526b72;margin:4px 0}
+.clinic-stage-actions{margin-block-start:8px}
+.clinic-stage-actions button,.clinic-stage-more,.clinic-task-filters button{border:1px solid #c4d9dc;background:#fff;color:#175d5a;border-radius:9px;padding:7px 10px;min-height:40px;cursor:pointer;font:inherit;font-size:13px;font-weight:600}
+.clinic-stage-more{margin-block-start:9px;width:100%}
+.clinic-stage-empty{color:#526b72;font-size:13px;padding:12px 4px;margin:0}
+.clinic-task-filters{margin-block:4px 14px}
+.clinic-task-filters button{display:inline-flex;align-items:center;gap:6px;color:#34535b}
+.clinic-task-filters button[aria-pressed=true]{border-color:#087b76;background:#e2f3ef;color:#075d58}
+.clinic-task-filters span{font-variant-numeric:tabular-nums}
+.clinic-task-row>div{flex:1;min-width:120px}
+.clinic-task-row button,.clinic-task-payment button{min-height:44px}
+.clinic-task-tag{font-size:12px;font-weight:700;padding:5px 9px;border-radius:8px;background:#e2f3ef;color:#086c68}
+.clinic-task-tag.tag-payment{background:#e5edf9;color:#345681}.clinic-task-tag.tag-contact{background:#fff0ce;color:#805412}.clinic-task-tag.tag-lab{background:#eee7fa;color:#604485}
+.clinic-task-payment{border-block-start:1px solid #d5e5e7;margin-block-start:12px;padding-block-start:12px;align-items:end}
+.clinic-task-payment label{display:grid;gap:5px;font-size:13px;font-weight:600;color:#34535b;flex:1 1 120px}
+.clinic-task-payment input,.clinic-task-payment select{width:100%;min-height:44px;border:1px solid #b9cfd2;border-radius:9px;background:#fff;color:#173b42;padding:8px;font:inherit;box-sizing:border-box}
+.clinic-live-error{background:#fff0f0;color:#932833;padding:10px;border-radius:9px;font-size:14px}
+.clinic-live-board button:focus-visible,.clinic-task-center button:focus-visible,.clinic-task-payment :is(input,select):focus-visible{outline:3px solid #0b928a;outline-offset:2px}
+.clinic-live-stages{grid-template-columns:repeat(3,minmax(0,1fr))}
+.clinic-live-stage.stage-payment{--stage:#805412;--stage-bg:#fff0ce}
+.clinic-live-stage.stage-return{--stage:#51417d;--stage-bg:#eee7fa}
+.clinic-anesthesia-badge{display:flex;align-items:center;gap:7px;margin-block:8px;padding:9px 10px;border-radius:9px;background:#eee7fa;color:#51417d;font-size:13px;font-weight:650;line-height:1.45}
+.clinic-anesthesia-badge svg{flex:none}
+.clinic-stage-due{display:block;color:#805412!important;background:#fff2d8;border-radius:6px;padding:4px 6px;margin-block-start:5px;font-weight:700}
+@media(max-width:1150px){.clinic-live-stages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){.clinic-live-stages{grid-template-columns:1fr}.clinic-task-row>button{width:100%}.clinic-task-filters button,.clinic-stage-actions button{min-height:44px}.clinic-task-payment button{flex:1 1 auto}}

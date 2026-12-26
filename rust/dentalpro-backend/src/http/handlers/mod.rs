@@ -1,0 +1,10 @@
+pub mod appointments;
+pub mod analytics;
+pub mod auth;
+pub mod common;
+pub mod finance;
+pub mod google_drive;
+pub mod operations;
+pub mod patients;
+pub mod system;
+pub mod visits;

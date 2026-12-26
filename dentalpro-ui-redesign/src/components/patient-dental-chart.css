@@ -1,0 +1,16 @@
+.patient-dental-chart{background:#fff;border:1px solid #d5e5e7;border-radius:18px;padding:clamp(16px,3vw,30px);color:#173747;text-align:start}
+.patient-dental-chart>header,.chart-patient-controls,.chart-edit-fields{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.patient-dental-chart>header{justify-content:space-between;margin-block-end:18px}
+.patient-dental-chart h2{font-size:24px;margin:4px 0}.patient-dental-chart p{font-size:14px;color:#526b78;margin:4px 0}
+.chart-patient-controls label,.chart-edit-fields label{display:grid;gap:6px;font-size:14px;font-weight:600;color:#34535b;flex:1 1 160px}
+.chart-patient-controls :is(select,textarea),.chart-edit-fields :is(select,textarea){min-height:44px;width:100%;padding:9px;border:1px solid #b9cfd2;border-radius:9px;background:#fff;color:#173747;font:inherit;box-sizing:border-box}
+.chart-tooth-grid{display:grid;gap:12px;background:#f4f9fa;border:1px solid #d5e5e7;border-radius:14px;padding:14px;margin-block:18px}
+.chart-tooth-row{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px}
+.chart-tooth{min-height:42px;border:1px solid #b9cfd2;border-radius:8px;background:#fff;color:#34535b;font:inherit;font-size:12px;cursor:pointer;padding:2px}
+.chart-tooth.tooth-healthy{background:#dff3e9}.chart-tooth.tooth-caries{background:#ffe4d6}.chart-tooth.tooth-filled{background:#dce9fa}.chart-tooth.tooth-crown{background:#f4e9cb}.chart-tooth.tooth-missing{background:#e4e8eb}
+.chart-tooth.active,.patient-dental-chart button:focus-visible,.patient-dental-chart :is(select,textarea):focus-visible{outline:3px solid #0b928a;outline-offset:2px}
+.chart-edit-fields{background:#f7fafb;border-radius:12px;padding:14px;margin-block-end:14px}
+.chart-edit-fields>strong{flex-basis:100%}.chart-edit-fields label:last-child{flex-basis:100%}
+.chart-version-note{background:#fff0ce;padding:10px;border-radius:9px}
+.chart-reference-atlas{width:100%;height:55vh;border:1px solid #d5e5e7;border-radius:12px;margin-block-start:12px}
+@media(max-width:800px){.chart-tooth-row{grid-template-columns:repeat(8,minmax(0,1fr))}.chart-tooth{min-height:44px}}

@@ -1,0 +1,82 @@
+{
+  "note": "Pinned commits of the third-party skill repositories inspected and vendored on 2026-12-20. Licenses were read from the repository or skill directory at that commit.",
+  "repositories": [
+    {
+      "id": "ecc",
+      "url": "https://github.com/affaan-m/ECC",
+      "ref": "main",
+      "commit": "831f8b447c4e58be4561bc9f26e576a9ddd23bd8",
+      "license": "MIT",
+      "verifiedOwner": true,
+      "skills": ["backend-patterns", "coding-standards", "tdd-workflow", "security-review", "verification-loop", "e2e-testing", "frontend-patterns"],
+      "auditStatus": "reviewed-no-hooks-executed",
+      "notes": "Only Markdown skill folders were copied. ECC hooks, installers and plugin runtime were NOT installed or executed. Codex CLI is not installed on this machine, so the native plugin flow (codex plugin marketplace add affaan-m/ECC / codex plugin add ecc@ecc) was not run here."
+    },
+    {
+      "id": "ui-ux-pro-max",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "ref": "main",
+      "commit": "8509e35047841af7ea840330e6b583047bdbb724",
+      "license": "MIT",
+      "verifiedOwner": true,
+      "skills": ["ui-ux-pro-max"],
+      "auditStatus": "reviewed-scripts-not-executed",
+      "notes": "The local search scripts use only the Python standard library and read bundled CSV data. Python is not installed on this machine, so the search CLI was not executed. The separate design-system skill was excluded because one of its scripts references remote Pexels images."
+    },
+    {
+      "id": "anthropic-skills",
+      "url": "https://github.com/anthropics/skills",
+      "ref": "main",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "license": "Apache-2.0 (frontend-design/LICENSE.txt)",
+      "verifiedOwner": true,
+      "skills": ["frontend-design"],
+      "auditStatus": "reviewed-no-scripts",
+      "notes": "Only the frontend-design skill folder was copied."
+    },
+    {
+      "id": "vercel-agent-skills",
+      "url": "https://github.com/vercel-labs/agent-skills",
+      "ref": "main",
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "license": "MIT (per skill front matter; repository has no top-level LICENSE file)",
+      "verifiedOwner": true,
+      "skills": ["react-best-practices", "web-design-guidelines", "react-native-guidelines (upstream folder react-native-skills)"],
+      "auditStatus": "reviewed-no-scripts-executed",
+      "notes": "web-design-guidelines/SKILL.md mentions a curl command for refreshing its reference file; this was not run and the vendored reference file is used as-is."
+    },
+    {
+      "id": "expo-skills",
+      "url": "https://github.com/expo/skills",
+      "ref": "main",
+      "commit": "759923e0f388dbdab41d014a47fbf87a74bf6621",
+      "license": "MIT",
+      "verifiedOwner": true,
+      "skills": ["expo-overview", "expo-project-structure", "expo-router", "expo-animation", "expo-design-system", "expo-data-fetching", "expo-web-to-native", "expo-upgrade"],
+      "auditStatus": "reviewed-no-scripts-executed",
+      "notes": "Skills copied from plugins/expo/skills. The Expo Codex plugin manifest and MCP definitions were not installed."
+    },
+    {
+      "id": "beautiful-rust",
+      "url": "https://github.com/morganlinton/BeautifulRust",
+      "ref": "main",
+      "commit": "355776404b0a115df476401f86e3cbe2bc9cd15d",
+      "license": "MIT",
+      "verifiedOwner": true,
+      "skills": ["rust-best-practices", "rust-review"],
+      "auditStatus": "reviewed-eval-shell-scripts-removed",
+      "notes": "rust-port was not vendored because no porting task exists. Eval helper shell scripts were deleted from the vendored copies."
+    },
+    {
+      "id": "postgres-skills",
+      "url": "https://github.com/neondatabase/postgres-skills",
+      "ref": "main",
+      "commit": "63c9c429b5363ab9328bf881b37012fa6ca833b1",
+      "license": "Apache-2.0",
+      "verifiedOwner": true,
+      "skills": ["postgres-best-practices"],
+      "auditStatus": "reviewed-no-scripts",
+      "notes": "Vendor-agnostic PostgreSQL guidance only. No Neon or Supabase service is added."
+    }
+  ]
+}

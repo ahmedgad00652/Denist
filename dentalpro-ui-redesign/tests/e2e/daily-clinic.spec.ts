@@ -1,0 +1,125 @@
+import { test, expect } from '@playwright/test';
+
+test('twenty arrivals, doctor plans, mixed collections and closing', async ({ browser, request }) => {
+  const runId = process.env.DENTALPRO_E2E_RUN_ID;
+  if (!runId) throw new Error('A dedicated synthetic fixture run ID is required.');
+  const identity = await request.get('/__e2e/identity', { maxRedirects: 0 });
+  expect(identity.status()).toBe(200);
+  expect(await identity.json()).toEqual({ environment: 'synthetic-e2e', runId, ledger: 'local-records' });
+  const setup = await request.get('/api/v1/setup/status');
+  expect(await setup.json()).toMatchObject({ needs_setup: true });
+
+  const doctorContext = await browser.newContext();
+  const receptionContext = await browser.newContext();
+  const doctor = await doctorContext.newPage();
+  const reception = await receptionContext.newPage();
+  try {
+    await doctor.goto('http://127.0.0.1:8082');
+    await doctor.getByLabel('اسم العيادة', { exact: true }).fill('Synthetic clinic');
+    await doctor.getByLabel('اسم الطبيب (الظاهر للمرضى)').fill('Test Doctor');
+    await doctor.getByLabel('اسم حساب المالك').fill('Test Owner');
+    await doctor.getByLabel('البريد الإلكتروني للعمل').fill('owner@example.test');
+    await doctor.getByLabel('كلمة المرور (12 حرفًا على الأقل)').fill('SyntheticTest2026');
+    await doctor.getByLabel('سعر الكشف (جنيه)').fill('150');
+    await doctor.getByRole('button', { name: 'إنشاء حساب المالك' }).click();
+    await doctor.getByRole('button', { name: 'الإعدادات', exact: true }).click();
+    const accounts = doctor.locator('.reception-accounts');
+    await accounts.getByLabel('الاسم الكامل').fill('Test Reception');
+    await accounts.getByLabel('البريد الإلكتروني', { exact: true }).fill('reception@example.test');
+    await accounts.getByLabel('كلمة المرور').fill('SyntheticTest2026');
+    await accounts.getByRole('button', { name: 'إنشاء حساب استقبال' }).click();
+    await expect(accounts.getByText('Test Reception', { exact: false })).toBeVisible();
+    await doctor.getByRole('button', { name: 'مساحة الطبيب', exact: true }).click();
+
+    await reception.goto('http://127.0.0.1:8082');
+    await reception.getByLabel('البريد الإلكتروني للعمل').fill('reception@example.test');
+    await reception.getByLabel('كلمة المرور', { exact: true }).fill('SyntheticTest2026');
+    await reception.getByRole('button', { name: 'تسجيل الدخول' }).click();
+    await expect(reception.getByRole('heading', { name: 'طابور الاستقبال اليوم' })).toBeVisible();
+
+    const register = async (index: number) => {
+      const name = `Test Patient ${String(index).padStart(2, '0')}`;
+      await reception.getByRole('button', { name: 'تسجيل المريض', exact: true }).first().click();
+      const dialog = reception.getByRole('dialog');
+      await dialog.getByLabel('الاسم الكامل').fill(name);
+      await dialog.getByLabel('رقم الهاتف').fill(`0100000${String(index).padStart(4, '0')}`);
+      await dialog.getByRole('button', { name: 'تسجيل المريض', exact: true }).click();
+      const arrival = reception.locator('.flow-queue article').filter({ hasText: name });
+      await expect(arrival).toContainText(`#${index}`);
+    };
+    await register(1);
+    await register(2);
+    for (const index of [2, 1, ...Array.from({ length: 18 }, (_, i) => i + 3)]) {
+      const name = `Test Patient ${String(index).padStart(2, '0')}`;
+      console.log(`Starting ${name}`);
+      if (index > 2) await register(index);
+      const arrival = reception.locator('.flow-queue article').filter({ hasText: name });
+      await doctor.getByRole('button', { name: new RegExp(`#${index} .* ${name}`) }).click();
+      await expect(arrival).toContainText('في الاستشارة');
+      const editor = doctor.getByRole('region', { name: 'خيارات العلاج' });
+      await editor.getByLabel('اسم العلاج').fill('Filling');
+      await editor.getByLabel('السعر بالجنيه').fill('800');
+      await editor.getByLabel('الحد الأدنى للدفع بالجنيه').fill('200');
+      await editor.getByRole('button', { name: 'إرسال للاستقبال' }).click();
+      const plan = reception.locator('.flow-plan').filter({ hasText: name });
+      await expect(plan).toContainText('800.00');
+      const method = index % 2 === 0 ? 'Instapay' : 'Cash';
+      await arrival.getByRole('button', { name: 'تحصيل دفعة' }).click();
+      await arrival.locator('input[type=number]').fill('150');
+      await arrival.locator('select').selectOption(method);
+      await arrival.getByRole('button', { name: 'تسجيل دفعة' }).click();
+      await expect(arrival).toContainText(/المدفوع:\s*EGP 150\.00/);
+      await plan.getByRole('button', { name: 'تحصيل دفعة' }).click();
+      const inboxCard = reception.locator('.plan-inbox-card').filter({ hasText: name });
+      await inboxCard.getByRole('button', { name: 'تحصيل دفعة' }).click();
+      await inboxCard.locator('input[type=number]').fill('200');
+      await inboxCard.locator('select').selectOption(method);
+      await inboxCard.getByRole('button', { name: 'تسجيل دفعة' }).click();
+      await expect(plan).toContainText(/المدفوع:\s*EGP 200\.00/);
+      console.log(`Completed ${name}`);
+    }
+    const drawer = reception.locator('.daily-drawer');
+    await expect(drawer).toContainText('3,500.00');
+    await drawer.getByLabel('مبلغ السحب').fill('500');
+    await drawer.getByRole('button', { name: 'تسجيل سحب الطبيب' }).click();
+    await expect(drawer).toContainText('3,000.00');
+    await reception.getByRole('button', { name: 'الإقفال اليومي', exact: true }).click();
+    await reception.getByLabel('النقد الفعلي المعدود').fill('3000');
+    reception.once('dialog', (dialog) => void dialog.accept());
+    await reception.getByRole('button', { name: 'إقفال يوم العمل' }).click();
+    await expect(reception.getByRole('heading', { name: 'تم الإقفال' })).toBeVisible();
+    await reception.getByRole('button', { name: 'لوحة التحكم', exact: true }).click();
+    await reception.getByRole('button', { name: 'عرض تحليل العيادة' }).click();
+    const receptionAnalytics = reception.locator('.clinic-analytics');
+    await expect(receptionAnalytics.locator('.analytics-metric').filter({ hasText: 'صافي التحصيل' })).toContainText('7,000.00');
+    await expect(receptionAnalytics.locator('.analytics-method').filter({ hasText: 'إنستاباي' })).toContainText('3,500.00');
+    await doctor.getByRole('button', { name: 'لوحة التحكم', exact: true }).click();
+    const analytics = doctor.locator('.clinic-analytics');
+    await expect(analytics.locator('.analytics-metric').filter({ hasText: 'صافي التحصيل' })).toContainText('7,000.00');
+    await expect(analytics.locator('.analytics-metric').filter({ hasText: 'المواعيد' })).toContainText('20');
+    await analytics.getByRole('button', { name: '7 يومًا' }).click();
+    await analytics.getByRole('button', { name: 'المواعيد', exact: true }).click();
+    await analytics.getByRole('button', { name: 'جدول البيانات' }).click();
+    await expect(analytics.locator('tbody tr')).toHaveCount(7);
+    await analytics.getByRole('button', { name: 'عرض الرسم' }).click();
+    await analytics.getByRole('button', { name: '30 يومًا' }).click();
+    if (process.env.DENTALPRO_ANALYTICS_SCREENSHOT) await doctor.screenshot({ path: process.env.DENTALPRO_ANALYTICS_SCREENSHOT, fullPage: false });
+    await reception.getByRole('button', { name: 'المرضى', exact: true }).click();
+    await reception.locator('.directory-panel .table-row').filter({ hasText: 'Test Patient 02' }).click();
+    await reception.getByRole('button', { name: 'الحساب المالي', exact: true }).click();
+    const payments = reception.locator('.patient-ledger-row.transaction-payment');
+    await expect(payments).toHaveCount(2);
+    await expect(payments.filter({ hasText: 'إنستاباي' })).toHaveCount(2);
+    await expect(payments.filter({ hasText: '150.00' })).toHaveCount(1);
+    await expect(payments.filter({ hasText: '200.00' })).toHaveCount(1);
+    const patientSelect = reception.getByLabel('اختر المريض');
+    const firstPatientId = await patientSelect.locator('option').filter({ hasText: 'Test Patient 01' }).getAttribute('value');
+    expect(firstPatientId).toBeTruthy();
+    await patientSelect.selectOption(firstPatientId!);
+    await expect(payments).toHaveCount(2);
+    await expect(payments.filter({ hasText: 'نقدي' })).toHaveCount(2);
+  } finally {
+    await doctorContext.close();
+    await receptionContext.close();
+  }
+});
